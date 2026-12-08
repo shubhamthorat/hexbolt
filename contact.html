@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | HexBolt Studio</title>
+<meta name="claude:search" content="Official website for the HexBolt Studio app and game developer on Google Play. Visitors read about the apps and games, the privacy policy, terms of service, how to delete their data, and how to contact the developer. Deep violet and gold design with a hexagon bolt logo, laid out like a small studio site.">
+<meta name="description" content="HexBolt Studio builds useful apps and fun games for Android. Privacy policy, terms of service, data deletion and contact.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, trustworthy indie studio; legal pages calm and readable
+   IDEA: the app's own hexagon-nut badge — a sticker sheet of a small studio
+   PICTURE: big glowing hexagon badge with floating hex tiles in the hero
+   COLOUR and TYPE: deep violet field, gold accent, white; Sora headings + Inter body
+   LAYOUT: sticky nav, hero band, apps band, policy pages routed by #hash, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1030);--ink:light-dark(#17183a,#eceaff);--mute:light-dark(#555776,#b4b1d8);--line:light-dark(#e4e2f3,#2a2b5c);--soft:light-dark(#f4f2ff,#17184a);--v1:#181e4a;--v2:#5832be;--gold:#ffc42e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-page="contact.html">
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--v1);color:#fff;padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px Sora,sans-serif;letter-spacing:.3px}
+.brand svg{width:34px;height:34px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:10px;color:#dcd8ff}
+.links a:hover,.links a.on{background:rgba(255,255,255,.12);color:#fff}
+.links a:focus-visible{outline:2px solid var(--gold)}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hexlogo"/></svg>HexBolt Studio</a>
+  <div class="links" id="links">
+    <a href="index.html">Home</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-data.html">Delete data</a><a href="contact.html">Contact</a>
+  </div>
+</div></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hexlogo" viewBox="0 0 100 100">
+      <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#ffc42e"/>
+      <polygon points="50,4 90,27 50,50" fill="#ffd866"/>
+      <circle cx="50" cy="50" r="22" fill="#181e4a"/>
+      <polygon points="53,33 40,53 49,53 45,67 60,46 51,46" fill="#ffc42e"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<style>
+.doc{max-width:780px;margin:0 auto}
+.doc h1{font-size:clamp(30px,4vw,44px)}
+.doc h2{font-size:22px;margin-top:1.8em}
+.doc p,.doc li{color:var(--ink)}
+.doc .meta{color:var(--mute);font-size:15px}
+.doc ul{padding-left:1.2em}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+.pagehead{background:linear-gradient(125deg,var(--v1),var(--v2));color:#fff}
+.pagehead h1{margin:0;font-size:clamp(30px,4vw,44px)}
+.pagehead p{color:#dcd8ff;margin:.4em 0 0}
+.page[hidden]{display:none}
+</style>
+
+
+
+
+<section id="contact" class="page">
+<div class="band pagehead"><div class="doc"><h1>Contact us</h1><p>Questions, bug reports, feedback or business enquiries</p></div></div>
+<div class="band"><article class="doc">
+<div class="box">
+<p style="margin:0 0 6px"><strong>Email</strong></p>
+<p style="margin:0;font-size:19px"><a href="mailto:shubhamthorat171295@gmail.com">shubhamthorat171295@gmail.com</a></p>
+<p style="margin:10px 0 0" class="meta">We usually reply within 2 working days.</p>
+</div>
+<div class="box">
+<p style="margin:0 0 6px"><strong>Developer</strong></p>
+<p style="margin:0">HexBolt Studio (Shubham Thorat)<br>Amravati, Maharashtra, India</p>
+</div>
+<p>When reporting a problem, please include the app name, your phone model and Android version, and a short description or screenshot of the issue.</p>
+</article></div>
+</section>
+
+<style>
+.foot{background:var(--v1);color:#cfcbf5;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.foot a{color:#fff;margin-right:14px}
+</style>
+<footer class="band foot"><div class="wrap">
+  <div>© 2026 HexBolt Studio · Amravati, India</div>
+  <div><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="delete-data.html">Delete data</a><a href="contact.html">Contact</a></div>
+</div></footer>
+
+<script>
+{
+const apps=[
+  {n:"Bolt Blast 3D",t:"Puzzle game",d:"Unscrew bolts, free the plates and clear each level in this satisfying 3D screw puzzle.",c:"#5832be",s:"Coming soon"},
+  {n:"Nut Bolt Sort",t:"Puzzle game",d:"Sort shiny coloured nuts onto the right bolts. Calm, glossy and easy to learn.",c:"#e0a400",s:"Coming soon"},
+  {n:"India Tycoon",t:"Simulation game",d:"Start a small shop and grow it into a business empire across Indian cities.",c:"#0a8a5c",s:"In development"},
+  {n:"Useful apps",t:"Apps",d:"Simple everyday tools that save you time. More details as each app launches.",c:"#181e4a",s:"Planned"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const g=document.getElementById('appgrid');if(g)g.innerHTML=apps.map(a=>`<div class="card"><div class="ic" style="background:${a.c}"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><use href="#hexlogo"/></svg></div><span class="tag">${esc(a.s)}</span><h3>${esc(a.n)}</h3><p><strong>${esc(a.t)}.</strong> ${esc(a.d)}</p></div>`).join('');
+const here=document.body.dataset.page;document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===here));
+}
+</script>
+</body>
+</html>

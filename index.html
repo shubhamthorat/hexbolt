@@ -105,7 +105,7 @@ html{scroll-padding-top:72px}
 </style>
 <section class="band apps" id="apps"><div class="wrap">
   <h2>What we're building</h2>
-  <p style="color:var(--mute);max-width:40em">Our apps and games are coming to Google Play. Each one is designed to be simple, fast and respectful of your privacy.</p>
+  <p style="color:var(--mute);max-width:40em">Our apps and games are launching on Google Play. Each one is designed to be simple, fast and respectful of your privacy.</p>
   <div class="grid" id="appgrid"></div>
   <p class="note">Titles and release dates may change before launch.</p>
 </div></section>
@@ -142,10 +142,11 @@ html{scroll-padding-top:72px}
 <script>
 {
 const apps=[
-  {n:"Bolt Blast 3D",t:"Puzzle game",d:"Unscrew bolts, free the plates and clear each level in this satisfying 3D screw puzzle.",c:"#5832be",s:"Coming soon"},
+  {n:"Doc Viewer: PDF Word Excel PPT",t:"App",d:"Open PDF, Word, Excel and PowerPoint files in one app. Sign, scan, merge, split and edit your documents.",c:"#d93a3a",s:"In review on Google Play"},
   {n:"Nut Bolt Sort",t:"Puzzle game",d:"Sort shiny coloured nuts onto the right bolts. Calm, glossy and easy to learn.",c:"#e0a400",s:"Coming soon"},
-  {n:"India Tycoon",t:"Simulation game",d:"Start a small shop and grow it into a business empire across Indian cities.",c:"#0a8a5c",s:"In development"},
-  {n:"Useful apps",t:"Apps",d:"Simple everyday tools that save you time. More details as each app launches.",c:"#181e4a",s:"Planned"}
+  {n:"Bolt Blast 3D",t:"Puzzle game",d:"Unscrew bolts, free the plates and clear each level in this satisfying 3D screw puzzle.",c:"#5832be",s:"In development"},
+  {n:"Shadow Ninja: Kage's Oath",t:"Action game",d:"A 2D shadow ninja adventure. Fight through story levels, face powerful villains and master new weapons.",c:"#2b2f3a",s:"In development"},
+  {n:"India Tycoon",t:"Simulation game",d:"Start a small shop and grow it into a business empire across Indian cities.",c:"#0a8a5c",s:"In development"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const g=document.getElementById('appgrid');if(g)g.innerHTML=apps.map(a=>`<div class="card"><div class="ic" style="background:${a.c}"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><use href="#hexlogo"/></svg></div><span class="tag">${esc(a.s)}</span><h3>${esc(a.n)}</h3><p><strong>${esc(a.t)}.</strong> ${esc(a.d)}</p></div>`).join('');

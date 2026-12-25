@@ -4,48 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HexBolt Studio</title>
-<meta name="claude:search" content="Official website for the HexBolt Studio app and game developer on Google Play. Visitors read about the apps and games, the privacy policy, terms of service, how to delete their data, and how to contact the developer. Deep violet and gold design with a hexagon bolt logo, laid out like a small studio site.">
+<meta name="claude:search" content="Interactive 3D homepage for HexBolt Studio, an independent Android app and game developer from India. A ring of six 3D objects, one per app or game (document, bolt and nut, shuriken, chess king, bolted plate, city with coin), floats over a field of hexagon tiles. Drag to spin it; hovering an app card brings its object to the front. Deep violet and gold, WebGL, Three.js.">
 <meta name="description" content="HexBolt Studio builds useful apps and fun games for Android. Privacy policy, terms of service, data deletion and contact.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
-/* VOICE: friendly, trustworthy indie studio; legal pages calm and readable
-   IDEA: the app's own hexagon-nut badge — a sticker sheet of a small studio
-   PICTURE: big glowing hexagon badge with floating hex tiles in the hero
-   COLOUR and TYPE: deep violet field, gold accent, white; Sora headings + Inter body
-   LAYOUT: sticky nav, hero band, apps band, policy pages routed by #hash, footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1030);--ink:light-dark(#17183a,#eceaff);--mute:light-dark(#555776,#b4b1d8);--line:light-dark(#e4e2f3,#2a2b5c);--soft:light-dark(#f4f2ff,#17184a);--v1:#181e4a;--v2:#5832be;--gold:#ffc42e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* IDEA: every app and game gets its own 3D object in one ring you can spin; hovering a card brings its object forward
+   COLOUR: deep violet #12163a / #181e4a, brand gold #ffc42e, nut violet #7a5cff, ink #f1efff
+   TYPE: Bricolage Grotesque (headlines, tight and chunky) + Figtree (text)
+   MEMORABLE THING: the ring of app objects, everything else stays quiet */
+:root{--bg:#0d1030;--v1:#181e4a;--v2:#5832be;--v3:#7a5cff;--gold:#ffc42e;--ink:#f1efff;--mute:#b9b5e6;--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;background:
+ radial-gradient(1100px 700px at 78% 8%,rgba(122,92,255,.38),transparent 62%),
+ radial-gradient(900px 700px at 8% 62%,rgba(88,50,190,.30),transparent 60%),
+ radial-gradient(700px 500px at 90% 100%,rgba(255,196,46,.10),transparent 60%),var(--bg);
+ background-attachment:fixed;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
 a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-html{scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .6s}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body data-page="index.html">
+<body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:var(--v1);color:#fff;padding:10px max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(rgba(13,16,48,.82),rgba(13,16,48,.45));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px Sora,sans-serif;letter-spacing:.3px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
 .brand svg{width:34px;height:34px}
-.links{display:flex;gap:4px;flex-wrap:wrap}
-.links a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:10px;color:#dcd8ff}
-.links a:hover,.links a.on{background:rgba(255,255,255,.12);color:#fff}
-.links a:focus-visible{outline:2px solid var(--gold)}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;padding:9px 12px;border-radius:10px;color:var(--mute)}
+.links a:hover,.links a.on{background:rgba(255,255,255,.1);color:#fff}
 </style>
-<nav class="nav"><div class="wrap">
-  <a class="brand" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hexlogo"/></svg>HexBolt Studio</a>
-  <div class="links" id="links">
-    <a href="index.html">Home</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-data.html">Delete data</a><a href="contact.html">Contact</a>
-  </div>
-</div></nav>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="hexlogo" viewBox="0 0 100 100">
@@ -56,88 +54,125 @@ html{scroll-padding-top:72px}
     </symbol>
   </defs>
 </svg>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hexlogo"/></svg>HexBolt Studio</a>
+  <nav class="links" aria-label="Main">
+    <a class="on" href="index.html">Home</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-data.html">Delete data</a><a href="contact.html">Contact</a>
+  </nav>
+</div></header>
 
-<main id="home" class="page">
+<canvas id="gl" aria-hidden="true"></canvas>
+<aside class="panel" id="panel" role="dialog" aria-label="App details"><button class="x" id="pclose" aria-label="Close">×</button><span class="tag" id="ptag"></span><h3 id="pname"></h3><p id="pdesc"></p><a class="btn gold" id="plink" target="_blank" rel="noopener" href="#">Get it on Google Play</a></aside>
+
+<main>
 <style>
-.hero{background:linear-gradient(125deg,var(--v1),var(--v2));color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(520px,70vh)}
-.hero h1{font-size:clamp(34px,5vw,52px)}
-.hero p{font-size:18px;color:#dcd8ff;max-width:34em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none}
-.btn.gold{background:var(--gold);color:#181e4a}.btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
-.art{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-.float{animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-10px)}}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0}.art{max-width:300px;order:-1}}
+.hero{min-height:calc(100svh - 62px);display:flex;align-items:center;position:relative;touch-action:pan-y}
+.hero .wrap{width:100%}
+.hero h1{font-size:clamp(46px,7.4vw,112px);font-weight:800;max-width:8.2em}
+.hero p{font-size:clamp(18px,1.7vw,22px);color:var(--mute);max-width:30em;margin:26px 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:transform .2s,background .2s}
+.btn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:#241a00;border-color:var(--gold);box-shadow:0 10px 40px -8px rgba(255,196,46,.55)}
+.btn.gold:hover{background:#ffd357}
+.hint{position:absolute;left:max(5vw,18px);bottom:28px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.hint i{display:block;width:22px;height:34px;border:2px solid var(--mute);border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.cap{position:absolute;right:max(5vw,18px);bottom:28px;font:700 18px 'Bricolage Grotesque',sans-serif;color:var(--gold);background:rgba(13,16,48,.55);backdrop-filter:blur(10px);padding:8px 16px;border-radius:99px;border:1px solid var(--line)}
+@media (max-width:760px){.cap{display:none}}
+.panel{position:fixed;right:max(3vw,16px);bottom:max(3vw,16px);width:min(380px,calc(100vw - 32px));z-index:6;padding:24px;border-radius:24px;border:1px solid rgba(255,196,46,.45);background:linear-gradient(160deg,rgba(40,46,110,.9),rgba(24,30,74,.94));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px -20px rgba(0,0,0,.7);opacity:0;transform:translateY(24px) scale(.97);pointer-events:none;transition:opacity .35s,transform .35s}
+.panel.open{opacity:1;transform:none;pointer-events:auto}
+.panel h3{font-size:28px;margin:8px 0 10px}
+.panel p{margin:0 0 14px;color:var(--mute);font-size:16px}
+.panel .x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
+.panel .x:hover{background:rgba(255,255,255,.2)}
+.panel .tag{margin:0}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.rise.d2{animation-delay:.12s}.rise.d3{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.fallback{position:fixed;right:8vw;top:22vh;width:min(36vw,420px);z-index:0;opacity:1;transition:opacity .8s;pointer-events:none;filter:drop-shadow(0 30px 60px rgba(255,196,46,.25))}
+.ready .fallback{opacity:0}
+@media (max-width:760px){.hero h1{max-width:7em}.fallback{right:6vw;width:60vw;top:40vh;opacity:.5}}
 </style>
-<section class="band hero"><div class="wrap">
-  <div>
-    <h1>Useful apps and fun games, made in India</h1>
-    <p>HexBolt Studio is an independent Android developer. We make simple, helpful apps and relaxing puzzle and casual games for everyone.</p>
-    <div class="cta"><a class="btn gold" href="index.html#apps">See our work</a><a class="btn ghost" href="contact.html">Contact us</a></div>
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1 class="rise">Useful apps. Fun games. Built solid.</h1>
+    <p class="rise d2">HexBolt Studio is an independent Android developer from Amravati, India. We make simple, helpful apps and relaxing puzzle and casual games for everyone.</p>
+    <div class="btns rise d3"><a class="btn gold" href="#work">See our work</a><a class="btn" href="#contact">Contact us</a></div>
   </div>
-  <div class="art">
-    <svg viewBox="0 0 400 400" aria-hidden="true">
-      <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffc42e" stop-opacity=".45"/><stop offset="1" stop-color="#ffc42e" stop-opacity="0"/></radialGradient></defs>
-      <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
-      <g fill="#fff" opacity=".12">
-        <polygon points="60,40 90,57 90,91 60,108 30,91 30,57"/>
-        <polygon points="340,60 362,73 362,99 340,112 318,99 318,73"/>
-        <polygon points="335,300 370,320 370,360 335,380 300,360 300,320"/>
-        <polygon points="55,300 75,312 75,336 55,348 35,336 35,312"/>
-      </g>
-      <ellipse cx="200" cy="350" rx="110" ry="14" fill="#000" opacity=".25"/>
-      <g class="float"><use href="#hexlogo" x="70" y="60" width="260" height="260"/></g>
-    </svg>
-  </div>
-</div></section>
+  <div class="cap" id="cap" aria-live="off"></div>
+  <div class="hint" aria-hidden="true"><i></i><span>Drag to spin. Click an app to open it. Arrow keys work too.</span></div>
+</section>
+<svg class="fallback" viewBox="0 0 100 100" aria-hidden="true"><use href="#hexlogo"/></svg>
 
 <style>
-.apps h2{font-size:clamp(28px,3.4vw,40px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:20px}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px}
-.card .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
-.card h3{font-size:20px}.card p{color:var(--mute);margin:0}
-.card a.play{font-weight:600;color:light-dark(#5832be,#ffc42e)}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--gold);color:#181e4a;margin-bottom:10px}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
+.band{padding:clamp(70px,10vw,140px) 0}
+.sec-h{display:grid;gap:14px;margin-bottom:44px;max-width:640px}
+.sec-h h2{font-size:clamp(34px,5.2vw,68px);font-weight:800}
+.sec-h p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;perspective:1200px}
+.card{position:relative;padding:26px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(40,46,110,.66),rgba(24,30,74,.72));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease-out,border-color .25s;box-shadow:0 24px 60px -24px rgba(0,0,0,.6);overflow:hidden}
+.card:hover{border-color:rgba(255,196,46,.55)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.17),transparent 55%);opacity:0;transition:opacity .25s}
+.card:hover::after{opacity:1}
+.ic{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;margin-bottom:20px;transform:translateZ(36px);box-shadow:0 14px 28px -10px var(--c),inset 0 1px 0 rgba(255,255,255,.35)}
+.ic svg{width:38px;height:38px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 11px;border-radius:99px;margin-bottom:12px;transform:translateZ(22px);background:rgba(255,255,255,.1);color:#fff}
+.tag.live{background:rgba(255,196,46,.18);color:var(--gold)}
+.card h3{font-size:25px;margin-bottom:10px;transform:translateZ(26px)}
+.card p{margin:0 0 10px;color:var(--mute);font-size:16px;transform:translateZ(14px)}
+.card p strong{color:var(--ink);font-weight:600}
+.play{display:inline-block;margin-top:6px;font-weight:600;color:var(--gold);text-decoration:none;transform:translateZ(20px)}
+.play:hover{text-decoration:underline;text-underline-offset:4px}
+@media (hover:none){.card{transform:none!important}}
 </style>
-<section class="band apps" id="apps"><div class="wrap">
-  <h2>What we're building</h2>
-  <p style="color:var(--mute);max-width:40em">Our apps and games are on Google Play, and more are on the way. Each one is designed to be simple, fast and respectful of your privacy.</p>
-  <div class="grid" id="appgrid"></div>
-  <p class="note">Titles and release dates may change before launch.</p>
-</div></section>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-h"><h2>What we're building</h2><p>Our apps and games are on Google Play, and more are on the way. Each one is designed to be simple, fast and respectful of your privacy. Titles and release dates may change before launch.</p></div>
+    <div class="grid" id="appgrid"></div>
+  </div>
+</section>
+
+<style>
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(28px,5vw,64px)}
+.pr h3{font-size:clamp(40px,6vw,84px);font-weight:800;margin-bottom:14px}
+.pr p{margin:0;color:var(--mute);max-width:22em}
+.pr div{padding-top:22px;border-top:2px solid var(--gold)}
+</style>
+<section class="band">
+  <div class="wrap pr">
+    <div><h3>Simple.</h3><p>One job, done well, without a manual.</p></div>
+    <div><h3>Fast.</h3><p>Built to open quickly and run smoothly on everyday phones.</p></div>
+    <div><h3>Private.</h3><p>We say plainly what data an app uses, and you can ask us to delete it.</p></div>
+  </div>
+</section>
+
+<style>
+.contact{padding:clamp(80px,12vw,170px) 0 clamp(60px,8vw,110px)}
+.contact h2{font-size:clamp(40px,7vw,104px);font-weight:800;max-width:10em;margin-bottom:22px}
+.contact p{color:var(--mute);max-width:30em;margin:0 0 30px}
+.mail{font:700 clamp(20px,3vw,34px) 'Bricolage Grotesque',sans-serif;color:var(--gold);text-decoration:none;border-bottom:2px solid rgba(255,196,46,.4);padding-bottom:2px;word-break:break-all}
+.mail:hover{border-color:var(--gold)}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Got an idea, a bug or a question?</h2>
+    <p>Write to us. We read every message, and we reply in English, Hindi or Marathi.</p>
+    <a class="mail" href="mailto:admin@hexboltstudio.in">admin@hexboltstudio.in</a>
+  </div>
+</section>
 </main>
 
 <style>
-.doc{max-width:780px;margin:0 auto}
-.doc h1{font-size:clamp(30px,4vw,44px)}
-.doc h2{font-size:22px;margin-top:1.8em}
-.doc p,.doc li{color:var(--ink)}
-.doc .meta{color:var(--mute);font-size:15px}
-.doc ul{padding-left:1.2em}
-.box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
-.pagehead{background:linear-gradient(125deg,var(--v1),var(--v2));color:#fff}
-.pagehead h1{margin:0;font-size:clamp(30px,4vw,44px)}
-.pagehead p{color:#dcd8ff;margin:.4em 0 0}
-.page[hidden]{display:none}
+.foot{position:relative;z-index:1;border-top:1px solid var(--line);background:rgba(13,16,48,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:28px 0;font-size:15px;color:var(--mute)}
+.foot .wrap{display:flex;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline}
 </style>
-
-
-
-
-
-<style>
-.foot{background:var(--v1);color:#cfcbf5;font-size:14px}
-.foot .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.foot a{color:#fff;margin-right:14px}
-</style>
-<footer class="band foot"><div class="wrap">
-  <div>© 2026 HexBolt Studio · Amravati, India</div>
-  <div><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="delete-data.html">Delete data</a><a href="contact.html">Contact</a></div>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 HexBolt Studio · Amravati, India</span>
+  <nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="delete-data.html">Delete data</a><a href="contact.html">Contact</a></nav>
 </div></footer>
 
 <script>
@@ -145,15 +180,240 @@ html{scroll-padding-top:72px}
 const apps=[
   {n:"Doc Viewer: PDF Word Excel PPT",t:"App",d:"Open PDF, Word, Excel and PowerPoint files in one app. Sign, scan, merge, split and edit your documents.",c:"#d93a3a",s:"Live on Google Play",u:"https://play.google.com/store/apps/details?id=com.hexbolt.doc_viewer"},
   {n:"Nut Bolt Sort: Color Puzzle",t:"Puzzle game",d:"Sort shiny coloured nuts onto the right bolts. Calm, glossy and easy to learn.",c:"#e0a400",s:"Live on Google Play",u:"https://play.google.com/store/apps/details?id=com.thavora.nut_bolt_sort"},
-  {n:"Shadow Ninja: Kage's Oath",t:"Action game",d:"A 2D shadow ninja adventure. Fight through story levels, face powerful villains and master new weapons.",c:"#2b2f3a",s:"In review on Google Play"},
+  {n:"Shadow Ninja: Kage's Oath",t:"Action game",d:"A 2D shadow ninja adventure. Fight through story levels, face powerful villains and master new weapons.",c:"#3a3f55",s:"In review on Google Play"},
   {n:"Kingstrike: 3D Chess Battle",t:"Strategy game",d:"Online 3D battle chess: play real opponents and watch every capture come alive.",c:"#1f5fbf",s:"Coming soon"},
   {n:"Bolt Blast 3D",t:"Puzzle game",d:"Unscrew bolts, free the plates and clear each level in this satisfying 3D screw puzzle.",c:"#5832be",s:"In development"},
   {n:"India Tycoon",t:"Simulation game",d:"Start a small shop and grow it into a business empire across Indian cities.",c:"#0a8a5c",s:"In development"}
 ];
+window.__apps=apps;
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const g=document.getElementById('appgrid');if(g)g.innerHTML=apps.map(a=>`<div class="card"><div class="ic" style="background:${a.c}"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><use href="#hexlogo"/></svg></div><span class="tag">${esc(a.s)}</span><h3>${esc(a.n)}</h3><p><strong>${esc(a.t)}.</strong> ${esc(a.d)}</p>${a.u?`<p><a class="play" href="${esc(a.u)}" target="_blank" rel="noopener">Get it on Google Play →</a></p>`:''}</div>`).join('');
-const here=document.body.dataset.page;document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===here));
+const g=document.getElementById('appgrid');
+g.innerHTML=apps.map(a=>`<article class="card"><div class="ic" style="background:${a.c};--c:${a.c}"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hexlogo"/></svg></div><span class="tag${a.s.startsWith('Live')?' live':''}">${esc(a.s)}</span><h3>${esc(a.n)}</h3><p><strong>${esc(a.t)}.</strong> ${esc(a.d)}</p>${a.u?`<a class="play" href="${esc(a.u)}" target="_blank" rel="noopener">Get it on Google Play →</a>`:''}</article>`).join('');
+g.querySelectorAll('.card').forEach((c,i)=>{c.addEventListener('pointerenter',()=>{window.__focus=i;});c.addEventListener('focusin',()=>{window.__focus=i;});c.addEventListener('focusout',()=>{window.__focus=-1;});});
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  g.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--ry',((x-.5)*14).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*14).toFixed(2)+'deg');
+      c.style.setProperty('--gx',(x*100)+'%');c.style.setProperty('--gy',(y*100)+'%');});
+    c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');window.__focus=-1;});
+  });
 }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const canvas=document.getElementById('gl');
+const small=()=>innerWidth<760;
+
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+}catch(err){console.warn('WebGL unavailable',err);throw err;}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,small()?1.5:2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x0d1030,10,26);
+const camera=new THREE.PerspectiveCamera(38,1,.1,100);
+camera.position.set(0,0,11);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+const goldLight=new THREE.PointLight(0xffc42e,70,0,2);goldLight.position.set(4,3,5);scene.add(goldLight);
+const violetLight=new THREE.PointLight(0x7a5cff,90,0,2);violetLight.position.set(-5,-2,4);scene.add(violetLight);
+
+/* ---------- one 3D object per app ---------- */
+const M=(c,m=.8,r=.3,e=.06)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,emissive:c,emissiveIntensity:e});
+const rb=(w,h,d,r=.06)=>new RoundedBoxGeometry(w,h,d,4,r);
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o;};
+const hexShape=R=>{const s=new THREE.Shape();for(let i=0;i<6;i++){const a=i/6*Math.PI*2,x=Math.cos(a)*R,y=Math.sin(a)*R;i?s.lineTo(x,y):s.moveTo(x,y);}s.closePath();return s;};
+const ext=(shape,depth,b=.05,cs=24)=>{const g=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:cs});g.center();return g;};
+
+function mkDoc(){const g=new THREE.Group();
+  g.add(mesh(rb(1.5,2,.14,.08),M(0xf4f1ff,.1,.5,.03)));
+  g.add(mesh(rb(1.5,.5,.16,.06),M(0xd93a3a,.4,.35,.12),0,.75,0));
+  for(let i=0;i<5;i++){const w=1.0-(i%2)*.32;g.add(mesh(rb(w,.07,.17,.03),M(0x9a96c8,.2,.5,.02),-.5+w/2,.25-i*.28,0));}
+  g.userData={mode:'swing',name:'Doc Viewer',scale:1.05};return g;}
+
+function mkBolt(){const w=new THREE.Group(),g=new THREE.Group();
+  const T=.9,L=3.2,P=.22,RM=.3,RA=.04,gold=M(0xffc42e,1,.28,.05);
+  const head=ext(hexShape(.62),.3,.06,1);head.rotateX(-Math.PI/2);head.translate(0,T+.2,0);g.add(new THREE.Mesh(head,gold));
+  const prof=[],bot=T-L,steps=Math.round(L/P*10);prof.push(new THREE.Vector2(0,bot));
+  for(let k=0;k<=steps;k++){const y=bot+L*k/steps,tp=Math.min(1,(y-bot)/.35),f=.55+.45*(tp*tp*(3-2*tp));prof.push(new THREE.Vector2((RM+RA*Math.sin(y/P*Math.PI*2))*f,y));}
+  prof.push(new THREE.Vector2(0,T));
+  const SEG=48,sg=new THREE.LatheGeometry(prof,SEG),p=sg.attributes.position;
+  for(let i=0;i<=SEG;i++)for(let j=0;j<prof.length;j++){const idx=i*prof.length+j;p.setY(idx,p.getY(idx)+P*i/SEG);}
+  const sm=M(0xffc42e,1,.3,.05);sm.side=THREE.DoubleSide;g.add(new THREE.Mesh(sg,sm));
+  const sh=hexShape(.6);const h=new THREE.Path();h.absarc(0,0,.34,0,Math.PI*2,true);sh.holes.push(h);
+  const ng=ext(sh,.34,.05,32);ng.rotateX(-Math.PI/2);const nut=new THREE.Mesh(ng,M(0x7a5cff,.95,.22,.08));nut.position.y=-.5;g.add(nut);
+  g.position.y=.9;w.add(g);w.rotation.z=.45;w.scale.setScalar(.62);
+  w.userData={mode:'spin',name:'Nut Bolt Sort',scale:1.0,spinTarget:g};return w;}
+
+function mkShuriken(){const g=new THREE.Group(),s=new THREE.Shape();
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2+Math.PI/8,r=i%2?.36:1.15;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?s.lineTo(x,y):s.moveTo(x,y);}s.closePath();
+  const h=new THREE.Path();h.absarc(0,0,.15,0,Math.PI*2,true);s.holes.push(h);
+  g.add(mesh(ext(s,.1,.03,24),M(0x4a5068,1,.22,.04)));
+  g.add(mesh(new THREE.TorusGeometry(.27,.035,12,40),M(0xe23a3a,.3,.4,.9),0,0,.01));
+  g.userData={mode:'spinZ',name:"Shadow Ninja",scale:1.1};return g;}
+
+function mkKing(){const g=new THREE.Group();
+  const pts=[[0,0],[.82,0],[.84,.12],[.66,.24],[.5,.36],[.34,.8],[.3,1.2],[.5,1.28],[.52,1.4],[.3,1.5],[.36,1.8],[.28,1.98],[0,2.02]].map(([r,y])=>new THREE.Vector2(r,y));
+  const mat=M(0x2f74e0,.9,.24,.1);g.add(new THREE.Mesh(new THREE.LatheGeometry(pts,56),mat));
+  g.add(mesh(rb(.14,.52,.14,.04),mat,0,2.26,0));g.add(mesh(rb(.42,.14,.14,.04),mat,0,2.3,0));
+  g.position.y=-1.15;const w=new THREE.Group();w.add(g);
+  w.userData={mode:'spin',name:'Kingstrike',scale:1.0};return w;}
+
+function mkPlate(){const g=new THREE.Group(),vio=M(0x7a5cff,.85,.3,.08),gold=M(0xffc42e,1,.28,.05);
+  g.add(mesh(rb(1.9,1.9,.16,.1),vio));
+  const hx=()=>{const q=new THREE.CylinderGeometry(.2,.2,.12,6);q.rotateX(Math.PI/2);return q;};
+  for(const [x,y] of [[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]]){g.add(mesh(hx(),M(0xd8d4ff,1,.3,.04),x,y,.12));g.add(mesh(rb(.22,.04,.05,.01),M(0x2a2370,.5,.5,0),x,y,.19));}
+  const sh=new THREE.CylinderGeometry(.13,.13,.9,20);sh.rotateX(Math.PI/2);g.add(mesh(sh,gold,0,0,.5));
+  const hd=new THREE.CylinderGeometry(.42,.42,.2,6);hd.rotateX(Math.PI/2);g.add(mesh(hd,gold,0,0,.98));
+  g.userData={mode:'swing',name:'Bolt Blast 3D',scale:1.0};return g;}
+
+function mkCity(){const g=new THREE.Group(),grn=M(0x0fa56f,.5,.35,.1);
+  g.add(mesh(new THREE.CylinderGeometry(1.05,1.15,.14,48),M(0x0a5a40,.6,.4,.05),0,-.8,0));
+  for(const [x,z,h,w] of [[-.55,.1,.9,.34],[-.15,-.25,1.35,.36],[.25,.15,.8,.34],[.6,-.15,.55,.32],[-.1,.45,.5,.3]])g.add(mesh(rb(w,h,w,.04),grn,x,-.73+h/2,z));
+  const c=new THREE.CylinderGeometry(.45,.45,.1,40);c.rotateX(Math.PI/2);g.add(mesh(c,M(0xffc42e,1,.22,.1),0,.95,0));
+  g.add(mesh(new THREE.TorusGeometry(.33,.025,10,40),M(0xfff0b3,1,.3,.2),0,.95,.06));
+  g.position.y=.05;const w=new THREE.Group();w.add(g);w.userData={mode:'spin',name:'India Tycoon',scale:1.0};return w;}
+
+/* order matches the cards: Doc Viewer, Nut Bolt Sort, Shadow Ninja, Kingstrike, Bolt Blast 3D, India Tycoon */
+const items=[mkDoc(),mkBolt(),mkShuriken(),mkKing(),mkPlate(),mkCity()];
+items.forEach((o,i)=>{o.userData.idx=i;o.userData.h=0;o.userData.kick=0;o.userData.ks=0;});
+const ring=new THREE.Group();items.forEach(o=>ring.add(o));scene.add(ring);
+const labels=['Doc Viewer · live on Google Play','Nut Bolt Sort · live on Google Play','Shadow Ninja · in review','Kingstrike · coming soon','Bolt Blast 3D · in development','India Tycoon · in development'];
+const cap=document.getElementById('cap');let capIdx=-1;
+
+/* ---------- field of hex tiles ---------- */
+const N=small()?110:210;
+const tileG=new THREE.CylinderGeometry(.17,.17,.05,6);tileG.rotateX(Math.PI/2);
+const tiles=new THREE.InstancedMesh(tileG,new THREE.MeshStandardMaterial({metalness:.8,roughness:.32}),N);
+const col=new THREE.Color(),palette=[0xffc42e,0x7a5cff,0x5832be,0xf1efff,0x7a5cff];
+const P=[];
+for(let i=0;i<N;i++){
+  P.push({x:(Math.random()-.5)*22,y:(Math.random()-.5)*13,z:-9+Math.random()*12,s:.5+Math.random()*1.9,
+    rx:Math.random()*6,ry:Math.random()*6,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,vz:(Math.random()-.5)*.3,ox:0,oy:0,drift:.05+Math.random()*.12});
+  col.setHex(palette[i%palette.length]);tiles.setColorAt(i,col);
+}
+scene.add(tiles);
+const dummy=new THREE.Object3D();
+
+/* ---------- input ---------- */
+const ptr={x:0,y:0,sx:0,sy:0,inside:false,over:false};
+addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth*2-1;ptr.y=-(e.clientY/innerHeight*2-1);ptr.inside=true;ptr.over=!!e.target.closest('.card,.nav,.foot,.panel,a,button');});
+addEventListener('pointerleave',()=>{ptr.inside=false;});
+let rot=0,rotV=0,dragging=false,lastX=0,moved=0,rotGoal=null;window.__pin=-1;
+const stage=document.querySelector('.hero');
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;dragging=true;lastX=e.clientX;moved=0;rotGoal=null;});
+addEventListener('pointerup',()=>{dragging=false;});
+addEventListener('pointercancel',()=>{dragging=false;});
+addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;rotV=dx*.006;rot+=rotV;moved+=Math.abs(dx);});
+
+/* ---------- picking, click, keys, panel ---------- */
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),wp=new THREE.Vector3();let hover=-1;
+function pick(){mv.set(ptr.x,ptr.y);ray.setFromCamera(mv,camera);const hits=ray.intersectObjects(items,true);if(!hits.length)return -1;let o=hits[0].object;while(o&&o.userData.idx===undefined)o=o.parent;return o?o.userData.idx:-1;}
+function burst(o){o.getWorldPosition(wp);for(const p of P){const dx=p.x-wp.x,dy=p.y-wp.y,d=Math.hypot(dx,dy)+.6,f=Math.min(3,3.2/d);p.ox+=dx/d*f;p.oy+=dy/d*f;}}
+const panel=document.getElementById('panel');
+function openPanel(i){const a=(window.__apps||[])[i];if(!a)return;
+  document.getElementById('ptag').textContent=a.s;document.getElementById('ptag').className='tag'+(a.s.startsWith('Live')?' live':'');
+  document.getElementById('pname').textContent=a.n;document.getElementById('pdesc').textContent=a.d;
+  const l=document.getElementById('plink');if(a.u){l.href=a.u;l.style.display='';}else l.style.display='none';
+  panel.classList.add('open');window.__pin=i;}
+function closePanel(){panel.classList.remove('open');window.__pin=-1;}
+document.getElementById('pclose').addEventListener('click',closePanel);
+addEventListener('click',e=>{
+  if(e.target.closest('a,button,.card,.nav,.panel,.foot'))return;
+  if(moved>6){moved=0;return;}
+  ptr.x=e.clientX/innerWidth*2-1;ptr.y=-(e.clientY/innerHeight*2-1);
+  const i=pick();if(i<0){if(panel.classList.contains('open'))closePanel();return;}
+  items[i].userData.kick=1;burst(items[i]);openPanel(i);
+});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape')closePanel();
+  else if(e.key==='ArrowRight'){rotGoal=(rotGoal??rot)-TAU/6;}
+  else if(e.key==='ArrowLeft'){rotGoal=(rotGoal??rot)+TAU/6;}
+});
+
+/* ---------- scroll ---------- */
+let ps=0,psPrev=0;
+const kf=[[0,.31],[.28,-.3],[.62,.3],[1,0]];
+const smooth=t=>t*t*(3-2*t);
+function xFrac(p){for(let i=0;i<kf.length-1;i++){const a=kf[i],b=kf[i+1];if(p<=b[0])return a[1]+(b[1]-a[1])*smooth((p-a[0])/(b[0]-a[0]));}return kf[kf.length-1][1];}
+const TAU=Math.PI*2,wrap=a=>{a%=TAU;if(a>Math.PI)a-=TAU;if(a<-Math.PI)a+=TAU;return a;};
+
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+
+const clock=new THREE.Clock();
+const camDir=new THREE.Vector3();
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const target=Math.min(1,Math.max(0,scrollY/max));
+  ps+=(target-ps)*(reduce?1:.09);
+
+  const visH=2*11*Math.tan(THREE.MathUtils.degToRad(19)),visW=visH*camera.aspect,sm=small();
+  const R=sm?1.25:2.05,fx=sm?xFrac(ps)*.2:xFrac(ps);
+  ring.position.x+=(fx*visW-ring.position.x)*.12;
+  ring.position.y=sm?(ps<.15?-.7:.3):.1;
+  ring.rotation.x=.28;
+
+  const focus=window.__pin>=0?window.__pin:(typeof window.__focus==='number'?window.__focus:-1);
+  if(focus>=0){rot+=wrap(-focus/6*TAU-rot)*.09;rotV=0;}
+  else if(rotGoal!==null){rot+=(rotGoal-rot)*.12;if(Math.abs(rotGoal-rot)<.004){rot=rotGoal;rotGoal=null;}}
+  else{if(!dragging){rotV*=.94;rot+=rotV;if(!reduce)rot+=dt*.22;}rot+=(ps-psPrev)*TAU*1.1;}
+  psPrev=ps;
+
+  if(ptr.inside&&!dragging&&!ptr.over){const h=pick();if(h!==hover){hover=h;document.body.style.cursor=h>=0?'pointer':'';}}else if(hover!==-1&&(ptr.over||!ptr.inside)){hover=-1;document.body.style.cursor='';}
+  let front=0,best=-2;
+  items.forEach((o,i)=>{
+    const a=i/6*TAU+rot,c=Math.cos(a);
+    o.position.set(Math.sin(a)*R,0,c*R);
+    const u=o.userData;u.h+=((hover===i?1:0)-u.h)*.15;u.kick*=Math.pow(.04,dt);if(u.kick<.001)u.kick=0;u.ks+=u.kick*dt*18;
+    o.position.y=Math.sin(u.kick*Math.PI)*.7;
+    const s=(.6+.52*(c+1)/2)*(sm?.62:.82)*u.scale*(1+.14*u.h);
+    o.scale.setScalar(s);
+    const m=o.userData.mode,tgt=o.userData.spinTarget||o;
+    if(m==='spin')tgt.rotation.y=(reduce?.5:t*.7+i)+u.ks+u.h*Math.sin(t*6)*.15;
+    else if(m==='swing'){o.rotation.y=(reduce?.3:Math.sin(t*.8+i)*.7)+u.ks;o.rotation.x=Math.sin(t*.6+i)*.12;}
+    else if(m==='spinZ'){o.rotation.z=(reduce?0:t*1.1)+u.ks*2;o.rotation.x=-.25;o.rotation.y=.35;}
+    if(c>best){best=c;front=i;}
+  });
+  const shown=hover>=0?hover:front;if(shown!==capIdx){capIdx=shown;if(cap)cap.textContent=labels[shown];}
+
+  ptr.sx+=(ptr.x-ptr.sx)*.05;ptr.sy+=(ptr.y-ptr.sy)*.05;
+  camera.position.x=ptr.sx*.7;camera.position.y=ptr.sy*.45;camera.lookAt(0,0,0);
+  goldLight.position.set(4+ptr.sx*3,3+ptr.sy*2,5);
+
+  camera.getWorldDirection(camDir);
+  for(let i=0;i<N;i++){
+    const p=P[i];
+    if(!reduce){p.x+=p.vx*dt*p.drift*3;p.y+=p.vy*dt*p.drift*3+Math.sin(t*.4+i)*dt*.02;p.z+=p.vz*dt*p.drift*3;p.rx+=dt*p.drift*2;p.ry+=dt*p.drift*3;}
+    if(p.x>11)p.x=-11;if(p.x<-11)p.x=11;if(p.y>6.5)p.y=-6.5;if(p.y<-6.5)p.y=6.5;if(p.z>3)p.z=-9;if(p.z<-9)p.z=3;
+    if(ptr.inside&&!reduce){
+      const half=Math.tan(THREE.MathUtils.degToRad(19))*Math.abs(p.z-camera.position.z);
+      const mx=ptr.x*half*camera.aspect+camera.position.x,my=ptr.y*half+camera.position.y;
+      const dx=p.x+p.ox-mx,dy=p.y+p.oy-my,d2=dx*dx+dy*dy,Rr=1.6*(1+(p.z+9)/12);
+      if(d2<Rr*Rr&&d2>.0001){const d=Math.sqrt(d2),f=(1-d/Rr)*.12;p.ox+=dx/d*f;p.oy+=dy/d*f;}
+    }
+    p.ox*=.94;p.oy*=.94;
+    dummy.position.set(p.x+p.ox,p.y+p.oy,p.z);dummy.rotation.set(p.rx,p.ry,0);dummy.scale.setScalar(p.s);
+    dummy.updateMatrix();tiles.setMatrixAt(i,dummy.matrix);
+  }
+  tiles.instanceMatrix.needsUpdate=true;
+
+  canvas.style.opacity=sm?(ps<.12?1:.42):1;
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+document.documentElement.classList.add('ready');
+frame();
 </script>
 </body>
 </html>

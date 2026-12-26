@@ -182,6 +182,7 @@ const apps=[
   {n:"Nut Bolt Sort: Color Puzzle",t:"Puzzle game",d:"Sort shiny coloured nuts onto the right bolts. Calm, glossy and easy to learn.",c:"#e0a400",s:"Live on Google Play",u:"https://play.google.com/store/apps/details?id=com.thavora.nut_bolt_sort"},
   {n:"Shadow Ninja: Kage's Oath",t:"Action game",d:"A 2D shadow ninja adventure. Fight through story levels, face powerful villains and master new weapons.",c:"#3a3f55",s:"In review on Google Play"},
   {n:"Kingstrike: 3D Chess Battle",t:"Strategy game",d:"Online 3D battle chess: play real opponents and watch every capture come alive.",c:"#1f5fbf",s:"Coming soon"},
+  {n:"Champul 3D: Indian Board Game",t:"Board game",d:"The cowrie shell game families drew on the floor with chalk, now in 3D. Play the computer, friends on one phone, or online.",c:"#0b6e73",s:"Coming soon"},
   {n:"Bolt Blast 3D",t:"Puzzle game",d:"Unscrew bolts, free the plates and clear each level in this satisfying 3D screw puzzle.",c:"#5832be",s:"In development"},
   {n:"India Tycoon",t:"Simulation game",d:"Start a small shop and grow it into a business empire across Indian cities.",c:"#0a8a5c",s:"In development"}
 ];
@@ -268,6 +269,14 @@ function mkKing(){const g=new THREE.Group();
   g.position.y=-1.15;const w=new THREE.Group();w.add(g);
   w.userData={mode:'spin',name:'Kingstrike',scale:1.0};return w;}
 
+function mkChampul(){const g=new THREE.Group(),wood=M(0x9a4a1c,.25,.45,.08),cell=M(0xb4502f,.2,.5,.06),safe=M(0xffc42e,.7,.35,.1);
+  g.add(mesh(rb(2.1,.16,2.1,.06),wood));
+  for(let x=0;x<5;x++)for(let z=0;z<5;z++){const s=(x===2&&z%4===0)||(z===2&&x%4===0)||(x===2&&z===2);g.add(mesh(rb(.35,.06,.35,.02),s?safe:cell,(x-2)*.385,.1,(z-2)*.385));}
+  const pts=[[0,0],[.15,0],[.15,.05],[.07,.12],[.05,.3],[.09,.34],[.05,.37],[.09,.43],[.1,.49],[.07,.56],[0,.59]].map(([r,y])=>new THREE.Vector2(r,y));
+  const lg=new THREE.LatheGeometry(pts,32);
+  for(const [x,z,c] of [[-1,1,0xffc42e],[1,0,0x2f74e0],[0,-1,0x1fa463],[2,2,0xf0609a],[-2,-1,0xffc42e]])g.add(mesh(lg,M(c,.35,.3,.12),x*.385,.13,z*.385));
+  g.rotation.x=.55;const w=new THREE.Group();w.add(g);w.userData={mode:'swing',name:'Champul 3D',scale:1.0};return w;}
+
 function mkPlate(){const g=new THREE.Group(),vio=M(0x7a5cff,.85,.3,.08),gold=M(0xffc42e,1,.28,.05);
   g.add(mesh(rb(1.9,1.9,.16,.1),vio));
   const hx=()=>{const q=new THREE.CylinderGeometry(.2,.2,.12,6);q.rotateX(Math.PI/2);return q;};
@@ -283,11 +292,11 @@ function mkCity(){const g=new THREE.Group(),grn=M(0x0fa56f,.5,.35,.1);
   g.add(mesh(new THREE.TorusGeometry(.33,.025,10,40),M(0xfff0b3,1,.3,.2),0,.95,.06));
   g.position.y=.05;const w=new THREE.Group();w.add(g);w.userData={mode:'spin',name:'India Tycoon',scale:1.0};return w;}
 
-/* order matches the cards: Doc Viewer, Nut Bolt Sort, Shadow Ninja, Kingstrike, Bolt Blast 3D, India Tycoon */
-const items=[mkDoc(),mkBolt(),mkShuriken(),mkKing(),mkPlate(),mkCity()];
+/* order matches the cards: Doc Viewer, Nut Bolt Sort, Shadow Ninja, Kingstrike, Champul, Bolt Blast 3D, India Tycoon */
+const items=[mkDoc(),mkBolt(),mkShuriken(),mkKing(),mkChampul(),mkPlate(),mkCity()];
 items.forEach((o,i)=>{o.userData.idx=i;o.userData.h=0;o.userData.kick=0;o.userData.ks=0;});
 const ring=new THREE.Group();items.forEach(o=>ring.add(o));scene.add(ring);
-const labels=['Doc Viewer · live on Google Play','Nut Bolt Sort · live on Google Play','Shadow Ninja · in review','Kingstrike · coming soon','Bolt Blast 3D · in development','India Tycoon · in development'];
+const labels=['Doc Viewer · live on Google Play','Nut Bolt Sort · live on Google Play','Shadow Ninja · in review','Kingstrike · coming soon','Champul 3D · coming soon','Bolt Blast 3D · in development','India Tycoon · in development'];
 const cap=document.getElementById('cap');let capIdx=-1;
 
 /* ---------- field of hex tiles ---------- */
@@ -336,8 +345,8 @@ addEventListener('click',e=>{
 });
 addEventListener('keydown',e=>{
   if(e.key==='Escape')closePanel();
-  else if(e.key==='ArrowRight'){rotGoal=(rotGoal??rot)-TAU/6;}
-  else if(e.key==='ArrowLeft'){rotGoal=(rotGoal??rot)+TAU/6;}
+  else if(e.key==='ArrowRight'){rotGoal=(rotGoal??rot)-TAU/items.length;}
+  else if(e.key==='ArrowLeft'){rotGoal=(rotGoal??rot)+TAU/items.length;}
 });
 
 /* ---------- scroll ---------- */
@@ -365,7 +374,7 @@ function frame(){
   ring.rotation.x=.28;
 
   const focus=window.__pin>=0?window.__pin:(typeof window.__focus==='number'?window.__focus:-1);
-  if(focus>=0){rot+=wrap(-focus/6*TAU-rot)*.09;rotV=0;}
+  if(focus>=0){rot+=wrap(-focus/items.length*TAU-rot)*.09;rotV=0;}
   else if(rotGoal!==null){rot+=(rotGoal-rot)*.12;if(Math.abs(rotGoal-rot)<.004){rot=rotGoal;rotGoal=null;}}
   else{if(!dragging){rotV*=.94;rot+=rotV;if(!reduce)rot+=dt*.22;}rot+=(ps-psPrev)*TAU*1.1;}
   psPrev=ps;
@@ -373,7 +382,7 @@ function frame(){
   if(ptr.inside&&!dragging&&!ptr.over){const h=pick();if(h!==hover){hover=h;document.body.style.cursor=h>=0?'pointer':'';}}else if(hover!==-1&&(ptr.over||!ptr.inside)){hover=-1;document.body.style.cursor='';}
   let front=0,best=-2;
   items.forEach((o,i)=>{
-    const a=i/6*TAU+rot,c=Math.cos(a);
+    const a=i/items.length*TAU+rot,c=Math.cos(a);
     o.position.set(Math.sin(a)*R,0,c*R);
     const u=o.userData;u.h+=((hover===i?1:0)-u.h)*.15;u.kick*=Math.pow(.04,dt);if(u.kick<.001)u.kick=0;u.ks+=u.kick*dt*18;
     o.position.y=Math.sin(u.kick*Math.PI)*.7;

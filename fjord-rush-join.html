@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join my race in Fjord Rush | HexBolt Studio</title>
+<meta name="description" content="Open Fjord Rush: 3D Snowboard and join a friend's race.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#0e1518;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center}
+main{width:min(420px,100%)}h1{font-size:30px;line-height:1.15;margin:0 0 8px}p{margin:0 0 18px;color:#b9c4c9}
+.code{font:800 56px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;padding:18px 0;margin:0 0 18px;border:2px solid #2a3940;border-radius:12px}
+a,button{display:block;width:100%;padding:15px;margin:0 0 12px;border:0;border-radius:12px;font:700 18px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.go{background:#e8431c;color:#fff}.alt{background:#22313a;color:#fff}small{color:#8fa0a8}
+a:focus-visible,button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Race me in Fjord Rush</h1>
+<p>चलो रेस लगाते हैं! रूम कोड:</p>
+<div class="code" id="code">-----</div>
+<a class="go" id="open" href="#">Open the game / गेम खोलो</a>
+<button class="alt" id="copy" type="button">Copy the code / कोड कॉपी करो</button>
+<small>In the game: Online, then type the code and press Join.<br>गेम में: ऑनलाइन, फिर कोड डालकर जुड़ जाओ।</small>
+</main>
+<script>
+var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5), ok = c.length === 5;
+document.getElementById('code').textContent = ok ? c : 'No code';
+document.getElementById('open').href = ok ? 'intent://join/' + c + '#Intent;scheme=fjordrush;package=com.hexboltstudio.snowboard;end' : 'https://hexboltstudio.in/';
+document.getElementById('copy').onclick = function () { var b = this; if (!ok) return; navigator.clipboard.writeText(c).then(function () { b.textContent = 'Copied / कॉपी हो गया'; }, function () { b.textContent = c; }); };
+</script>
+</body>
+</html>
